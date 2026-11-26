@@ -1,0 +1,5 @@
+{
+  "name": "@pstack/watch-pr",
+  "private": true,
+  "type": "module"
+}

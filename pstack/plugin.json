@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack",
+  "version": "0.15.49",
+  "description": "Engineering workflows for understanding, designing, building, reviewing, and verifying software.",
+  "author": {
+    "name": "Lauren Tan"
+  },
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "engineering",
+    "review",
+    "verification",
+    "gpt"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup-pstack/SKILL.md",
+      "interface": {
+        "displayName": "pstack",
+        "shortDescription": "Engineering skills for design, implementation, and verification",
+        "longDescription": "Use practical engineering playbooks and focused review skills. Start with Poteto Mode for full tasks or pick a single skill for the job.",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Use pstack Poteto Mode to investigate and fix this bug.",
+          "Use pstack to review this design and identify the biggest unresolved risk.",
+          "Use pstack to verify the behavior this change is meant to deliver."
+        ],
+        "brandColor": "#374151",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}

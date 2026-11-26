@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "license_sha256": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
+  "playbooks": {
+    "engineering": [
+      "Investigate",
+      "Fix a bug",
+      "Improve performance",
+      "Iterate on a metric",
+      "Inspect a runtime",
+      "Analyze a trace",
+      "Build a feature",
+      "Refactor",
+      "Prototype",
+      "Check visual parity",
+      "Author a skill",
+      "Evaluate alternatives"
+    ],
+    "delivery": [
+      "Watch a pull request",
+      "Ship",
+      "Run autonomously",
+      "Drive a program",
+      "Resume a session",
+      "Pause safely",
+      "Plan multiple phases",
+      "Audit worktrees",
+      "Open a pull request",
+      "Autopilot full",
+      "Autopilot stack"
+    ]
+  },
+  "required_skills": [
+    "architect",
+    "arena",
+    "automate-me",
+    "benchmark-checklist",
+    "blast-radius",
+    "bro",
+    "correct",
+    "create-formal-verification-skill",
+    "create-verification-skill",
+    "figure-it-out",
+    "how",
+    "in-your-own-words",
+    "interrogate",
+    "ketchup",
+    "ketchup-video",
+    "maintain-formal-verification-skill",
+    "maintain-verification-skill",
+    "make-bot-ui",
+    "no-comments",
+    "poteto-help",
+    "poteto-mode",
+    "principle-attack-the-premise",
+    "principle-boundary-discipline",
+    "principle-build-the-lever",
+    "principle-encode-lessons-in-structure",
+    "principle-exhaust-the-design-space",
+    "principle-experience-first",
+    "principle-explain-the-number",
+    "principle-fix-root-causes",
+    "principle-foundational-thinking",
+    "principle-guard-the-context-window",
+    "principle-laziness-protocol",
+    "principle-make-operations-idempotent",
+    "principle-migrate-callers-then-delete-legacy-apis",
+    "principle-minimize-reader-load",
+    "principle-model-the-domain",
+    "principle-never-block-on-the-human",
+    "principle-outcome-oriented-execution",
+    "principle-prove-it-works",
+    "principle-redesign-from-first-principles",
+    "principle-separate-before-serializing-shared-state",
+    "principle-sequence-verifiable-units",
+    "principle-subtract-before-you-add",
+    "principle-test-behavior-not-implementation",
+    "principle-type-system-discipline",
+    "recall",
+    "reflect",
+    "reframe",
+    "reproduce-and-fix-issues",
+    "setup-benny",
+    "setup-pstack",
+    "sharpen",
+    "show-me-your-work",
+    "statechart",
+    "swarm",
+    "tdd",
+    "teach",
+    "technical-writing",
+    "triage-issue-reports",
+    "typescript-best-practices",
+    "unslop",
+    "why"
+  ],
+  "required_assets": {
+    "directory": [
+      "assets/logo.png",
+      "docs/guide.md"
+    ],
+    "roles": [
+      "skills/setup-pstack/scripts/configure.py",
+      "skills/setup-pstack/references/roles.example.toml"
+    ],
+    "pr-watch": [
+      "skills/poteto-mode/scripts/watch-pr/watch-pr",
+      "skills/poteto-mode/references/review-triage.md"
+    ],
+    "worktree-audit": [
+      "skills/poteto-mode/scripts/worktree_audit.py"
+    ],
+    "delivery": [
+      "skills/poteto-mode/references/delivery.md",
+      "skills/poteto-mode/references/engineering.md",
+      "skills/poteto-mode/references/principles.md",
+      "skills/poteto-mode/references/roles.md"
+    ],
+    "benny": [
+      "skills/setup-benny/scripts/benny.py",
+      "skills/setup-benny/references/templates/configuration.example.toml",
+      "skills/setup-benny/references/templates/triage-prompt.md",
+      "skills/setup-benny/references/templates/reproduce-prompt.md",
+      "skills/setup-benny/references/templates/routing.example.md",
+      "skills/setup-benny/references/templates/control-adapter.md"
+    ],
+    "statechart": [
+      "skills/statechart/scripts/statechart",
+      "skills/statechart/scripts/render.mjs",
+      "skills/statechart/scripts/chart.css",
+      "skills/statechart/scripts/vendor/pele/LICENSE",
+      "skills/statechart/scripts/test/corpus.test.ts",
+      "skills/statechart/scripts/test/render.test.ts"
+    ],
+    "ketchup-video": [
+      "skills/ketchup-video/scripts/render.py"
+    ],
+    "bot-ui": [
+      "skills/make-bot-ui/scripts/board.py",
+      "skills/make-bot-ui/scripts/board.html"
+    ],
+    "decision-log": [
+      "skills/show-me-your-work/scripts/log.py",
+      "skills/show-me-your-work/references/decision-log-template.tsv"
+    ],
+    "verification-examples": [
+      "skills/create-verification-skill/references/feature-map-example/README.md"
+    ],
+    "help": [
+      "skills/poteto-help/references/prompting.md",
+      "skills/poteto-help/references/recipes.md"
+    ]
+  }
+}

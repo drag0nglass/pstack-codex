@@ -1,0 +1,16 @@
+version = 1
+budget = "inherit"
+
+[roles]
+poteto-agent = "inherit-parent"
+feature = "inherit-parent"
+refactoring = "inherit-parent"
+bug-fix = "inherit-parent"
+perf-issue = "inherit-parent"
+hillclimb = "inherit-parent"
+judgment = "inherit-parent"
+swarm-worker = "inherit-parent"
+comment-reviewer = "inherit-parent"
+arena-runners = ["inherit-parent", "inherit-parent", "inherit-parent"]
+arena-cross-judge = ["inherit-parent"]
+interrogate-reviewers = ["inherit-parent", "inherit-parent", "inherit-parent"]

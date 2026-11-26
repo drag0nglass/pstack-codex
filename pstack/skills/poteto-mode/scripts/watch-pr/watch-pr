@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+entry="$(dirname "$0")/main.ts"
+if command -v node >/dev/null 2>&1 && node -e 'process.exit(process.features.typescript === "strip" || process.features.typescript === "transform" ? 0 : 1)'; then
+  exec node "$entry" "$@"
+fi
+if command -v bun >/dev/null 2>&1; then
+  exec bun "$entry" "$@"
+fi
+printf '%s\n' 'watch-pr needs a Node version with built-in TypeScript support or Bun.' >&2
+exit 1

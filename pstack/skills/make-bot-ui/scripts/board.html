@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Action board</title>
+<style>
+  body{font:1rem system-ui;max-width:44rem;margin:3rem auto;padding:0 1rem;color:#182431;background:#f6f8fa}
+  button{padding:.55rem .78rem;margin:0 .5rem .5rem 0;font:inherit;color:#fff;background:#24435b;border:0;border-radius:.35rem}
+  li{padding:.32rem 0}p{min-height:1.5em}small{color:#42586b}
+</style>
+<h1>Action board</h1>
+<div id="actions"></div>
+<p id="message" role="status"></p>
+<h2>Recent requests</h2>
+<ol id="jobs"></ol>
+<script nonce="__BOARD_NONCE__">
+const actions = document.querySelector('#actions');
+const jobs = document.querySelector('#jobs');
+const message = document.querySelector('#message');
+const token = document.currentScript.nonce;
+let labels;
+async function refresh() {
+  const response = await fetch('/state');
+  if (!response.ok) throw new Error('Could not load requests.');
+  const state = await response.json();
+  if (!labels) {
+    labels = state.actions;
+    for (const [name, label] of Object.entries(labels)) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const response = await fetch('/jobs', {
+            method:'POST', headers:{'Content-Type':'application/json', 'X-Board-Token':token},
+            body:JSON.stringify({action:name, request:crypto.randomUUID()})
+          });
+          if (!response.ok) throw new Error('Request could not be queued.');
+          message.textContent = 'Request queued.';
+          await refresh();
+        } catch (error) { message.textContent = error.message; }
+        finally { button.disabled = false; }
+      });
+      actions.append(button);
+    }
+  }
+  jobs.replaceChildren(...state.jobs.map(job => {
+    const item = document.createElement('li');
+    item.textContent = labels[job.action] ?? job.action;
+    const status = document.createElement('small');
+    status.textContent = ' · ' + job.status + (job.detail ? ' · ' + job.detail : '');
+    item.append(status);
+    return item;
+  }));
+}
+const update = () => refresh().catch(error => { message.textContent = error.message; });
+update();
+setInterval(update, 3000);
+</script>
+</html>

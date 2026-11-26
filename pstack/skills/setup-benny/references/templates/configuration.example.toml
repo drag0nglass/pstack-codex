@@ -1,0 +1,28 @@
+version = 1
+repository = "organization/project"
+default_branch = "main"
+feature_map = "docs/feature-map.md"
+control_skill = "verify-project"
+test_environment = "disposable-project-test"
+ingestion = "manual"
+
+[source]
+workspace = "WORKSPACE_ID"
+channel = "REPORT_CHANNEL_ID"
+triage_identity = "TRIAGE_APP_USER_ID"
+
+[tracker]
+project = "TRACKER_PROJECT_ID"
+url_prefix = "https://example.invalid/issues/"
+bug_label = "bug"
+performance_label = "performance"
+
+[limits]
+triage_minutes = 20
+reproduce_minutes = 40
+fix_minutes = 60
+
+[writes]
+tracker = false
+thread = false
+draft_pr = false
