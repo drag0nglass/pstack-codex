@@ -1,0 +1,43 @@
+name: Validate pstack 0.15.50
+on: push
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install local test tools
+        run: |
+          lean_root="$RUNNER_TEMP/lean"
+          mkdir "$lean_root"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.34.1/lean-4.34.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "47bf4bbd78f70c2e9670598ab7124d92b6efb7330ff33e5fbb4030f6fd72e4e4  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$lean_root"
+          "$lean_root/bin/lean" --version
+          echo "LEAN_SYSROOT=$lean_root" >> "$GITHUB_ENV"
+          jar="$RUNNER_TEMP/tla2tools.jar"
+          curl -fsSL --retry 3 https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar -o "$jar"
+          echo "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88  $jar" | sha256sum --check
+          echo "TLA2TOOLS=$jar" >> "$GITHUB_ENV"
+          echo "PSTACK_TEST_DEPS=$GITHUB_WORKSPACE/pstack/tools/test-deps" >> "$GITHUB_ENV"
+          npm ci --prefix pstack/tools/test-deps
+          npm install -g @openai/codex@0.171.0
+      - name: Strict typecheck and full Statechart suite
+        working-directory: pstack
+        run: |
+          tools/test-deps/node_modules/.bin/tsc --project tools/test-deps/tsconfig.json
+          node --test --test-reporter=spec skills/statechart/scripts/test/*.test.ts | tee "$RUNNER_TEMP/statechart.log"
+          if ! grep -Eq '^ℹ skipped 0$' "$RUNNER_TEMP/statechart.log"; then
+            grep -E 'skip|^ℹ' "$RUNNER_TEMP/statechart.log"
+            exit 1
+          fi
+      - name: Install package and run both checks from its cache
+        run: |
+          git clean -fdx pstack/tools/test-deps/node_modules
+          python3 pstack/tools/check_package.py
+          python3 pstack/tools/smoke_install.py --statechart --lean

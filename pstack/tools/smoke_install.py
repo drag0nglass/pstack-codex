@@ -193,6 +193,33 @@ def check_statechart(installed, folder, env):
     check(not (folder / "missing-jar").exists(), "A failed run published a result")
 
 
+def check_lean(installed, folder, env):
+    launcher = installed / "skills/statechart/scripts/statechart"
+    proof = folder / "Example.lean"
+    proof.write_text(
+        "namespace Demo\n"
+        "theorem complete : True := by exact True.intro\n"
+        "theorem incomplete : True := by sorry\n"
+        "end Demo\n"
+    )
+    env = {key: value for key, value in env.items()
+           if key not in ("STATECHART_LEAN_REPLAY", "STATECHART_LEAN_EXTRACT_CMD")}
+    for theorem, status in (("complete", 0), ("incomplete", 1)):
+        output = folder / theorem
+        run([str(launcher), str(proof), f"Demo.{theorem}", "--tactics", "--out", str(output)],
+            folder, env, expected=status)
+        facts = json.loads((output / "facts.json").read_text())
+        check(facts["target"] == f"Demo.{theorem}", "Lean returned facts for the wrong theorem")
+        report = (output / "report.md").read_text()
+        check(("Doubt paths" if status else "Closed proof") in report,
+              "Lean did not report the expected proof result")
+        check((output / "proof.mmd").is_file(), "Lean did not draw the tactic proof")
+    chart = folder / "incomplete/lemmas.mmd"
+    run(["node", str(launcher.with_name("render.mjs")), str(chart)], folder, env)
+    svg = chart.with_suffix(".svg").read_text()
+    check(svg.startswith("<svg ") and "sorry" in svg, "SVG did not preserve the Lean proof gap")
+
+
 def check_upgrade(package, folder, env, version):
     manifest_path = package / "plugin.json"
     manifest = json.loads(manifest_path.read_text())
@@ -216,6 +243,7 @@ def check_upgrade(package, folder, env, version):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--statechart", action="store_true", help="also run TLC with a local jar")
+    parser.add_argument("--lean", action="store_true", help="also run proofs with local Lean 4.34.1")
     args = parser.parse_args()
     source = Path(__file__).resolve().parents[1]
     try:
@@ -227,13 +255,15 @@ def main():
             env = dict(os.environ, HOME=str(folder / "home"), CODEX_HOME=str(folder / "codex"))
             for name in ("HOME", "CODEX_HOME"):
                 Path(env[name]).mkdir()
-            for name in ("JAVA", "TLA2TOOLS"):
-                if name in env and (name == "TLA2TOOLS" or os.sep in env[name]):
+            for name in ("JAVA", "TLA2TOOLS", "LEAN_SYSROOT"):
+                if env.get(name) and (name != "JAVA" or os.sep in env[name]):
                     env[name] = str(Path(env[name]).resolve())
             installed = install(package, folder, env, version, inventory)
             check_log(installed, folder, env)
             if args.statechart:
                 check_statechart(installed, folder, env)
+            if args.lean:
+                check_lean(installed, folder, env)
             check_upgrade(package, folder, env, version)
     except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
         parser.exit(1, f"Install smoke failed: {error}\n")
@@ -241,6 +271,8 @@ def main():
     print("Package update: a new version and new skill loaded through the same marketplace entry")
     if args.statechart:
         print("Statechart: passing model, counterexample, SVG rendering, and missing local dependency passed")
+    if args.lean:
+        print("Statechart: complete Lean proof, proof gap, and SVG rendering passed")
 
 
 if __name__ == "__main__":

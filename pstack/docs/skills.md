@@ -57,7 +57,7 @@ Choose a skill in the picker. Skills marked Explicit require a direct selection.
 | [setup-pstack](../skills/setup-pstack/SKILL.md) | Set up pstack and persist per-role GPT models, reasoning budgets, or review panels for a Codex project. | Explicit |
 | [sharpen](../skills/sharpen/SKILL.md) | Rewrite a task prompt to focus on the hardest part and its acceptance evidence. | Explicit or suggested |
 | [show-me-your-work](../skills/show-me-your-work/SKILL.md) | Maintain a reviewable local decision log for a long, unattended, or multi-phase task. | Explicit |
-| [statechart](../skills/statechart/SKILL.md) | Check a TLA+ state model with TLC, draw the reachable behavior in Mermaid, and explain counterexamples. | Explicit |
+| [statechart](../skills/statechart/SKILL.md) | Check a TLA+ state model with TLC or explain a Lean 4 proof. Draw Mermaid diagrams of reachable states, lemma dependencies, and proof steps. | Explicit |
 | [swarm](../skills/swarm/SKILL.md) | Run independent work in parallel and reconcile the results into one verified outcome. | Explicit |
 | [tdd](../skills/tdd/SKILL.md) | Use a failing behavioral test to guide a bug fix or feature when the user asks for TDD. | Explicit |
 | [teach](../skills/teach/SKILL.md) | Teach a subsystem through a concrete example and its design rationale. | Explicit or suggested |

@@ -43,7 +43,9 @@ The plugin uses the model selected in the current chat. Features that use other 
 | Feature | Requirements |
 | --- | --- |
 | [Pull request watcher](../skills/poteto-mode/references/delivery.md#watch-a-pull-request) | GitHub CLI (`gh`) with read access, plus Node or Bun. |
-| [Statechart](../skills/statechart/SKILL.md) | Java, a local TLC model checker, and a supported JavaScript runtime. |
+| [Statechart](../skills/statechart/SKILL.md) | A supported JavaScript runtime. For TLA+, use Java and a local TLC 1.7.4 JAR. For Lean proofs, use Lean 4.34.1 with Lake. |
+
+To explain a Lean proof, give Codex the file path and theorem name. Statechart draws the lemma dependencies and, when the theorem uses tactics, the proof steps. Read the report for gaps such as `sorry` and dependencies such as custom axioms. Use a trusted copy of the project because Lake can write build files.
 | [Ketchup Video](../skills/ketchup-video/SKILL.md) | Python and an FFmpeg build with subtitle and H.264 support. |
 | [Benny issue workflow](../skills/setup-benny/SKILL.md) | Python and access to the report source and issue tracker you select. Scheduled runs need automation support. |
 | [Local action panel](../skills/make-bot-ui/SKILL.md) | Python and a local web browser. |

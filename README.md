@@ -24,6 +24,7 @@ For local installation, download the plugin ZIP from [GitHub Releases](https://g
 | Find the cause of a failing test | `$pstack:poteto-mode Find the cause of this failing test. Run the test again after the fix.` |
 | Check what a change can affect | `$pstack:blast-radius Find the code and data that this change can affect.` |
 | Get a short update | `$pstack:ketchup Tell me what changed and which decisions need my input.` |
+| Understand a Lean 4 proof | `$pstack:statechart Draw the dependencies of Demo.main in Example.lean and explain any proof gaps.` |
 
 The [user guide](pstack/docs/guide.md) explains how to choose a skill, what tools it can use, and what results to expect. The [skill list](pstack/docs/skills.md) gives all skill names.
 
@@ -38,6 +39,6 @@ Restart the desktop app if it is open. Start a new chat to use the updated skill
 
 ## Credits and license
 
-Lauren Tan created pstack. Read the [original README](https://github.com/cursor/plugins/blob/b1fbf4b60ac6813b4583ccc356850dafcf492665/pstack/README.md) for the original project and its examples. Use the installation steps on this page for Codex.
+Lauren Tan created pstack. Read the [original README](https://github.com/cursor/plugins/blob/eb55343ae3a4756eb49fee9367d1e870992414b4/pstack/README.md) for the original project and its examples. Use the installation steps on this page for Codex.
 
 pstack uses the [MIT License](LICENSE).

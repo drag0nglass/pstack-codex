@@ -26,6 +26,12 @@
 TLA2TOOLS=/path/to/tla2tools.jar python3 tools/smoke_install.py --statechart
 ```
 
+如需通过已安装的技能检查 Lean 证明，请安装 Lean 4.34.1 和 Lake。把 `LEAN_SYSROOT` 设为工具链目录。
+
+```sh
+LEAN_SYSROOT=/path/to/lean python3 tools/smoke_install.py --lean
+```
+
 如果改动涉及技能的启动条件，请先试一个应当使用该技能的请求。再试一个相似但应当使用其他技能的请求。确认启动了哪个技能，并检查结果。
 
 ## 运行测试
@@ -38,6 +44,7 @@ bun test skills/poteto-mode/scripts/watch-pr
 npm ci --prefix tools/test-deps
 tools/test-deps/node_modules/.bin/tsc --project tools/test-deps/tsconfig.json
 PSTACK_TEST_DEPS="$PWD/tools/test-deps" TLA2TOOLS=/path/to/tla2tools.jar \
+  LEAN_SYSROOT=/path/to/lean \
   node --test skills/statechart/scripts/test/*.test.ts
 ```
 
