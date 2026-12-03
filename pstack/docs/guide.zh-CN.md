@@ -43,12 +43,14 @@ $pstack:blast-radius 审查订单状态字段的改动。
 | 功能 | 需要什么 |
 | --- | --- |
 | [PR 监看](../skills/poteto-mode/references/delivery.md#watch-a-pull-request) | 有读取权限的 GitHub 命令行工具（`gh`），以及 Node 或 Bun。 |
-| [状态图](../skills/statechart/SKILL.md) | Java、本地 TLC 模型检查工具，以及受支持的 JavaScript 运行环境。 |
+| [状态图](../skills/statechart/SKILL.md) | 受支持的 JavaScript 运行环境。检查 TLA+ 模型时，需要 Java 和本地 TLC 1.7.4 JAR 文件。分析 Lean 证明时，需要 Lean 4.34.1 和 Lake。 |
 | [进展视频](../skills/ketchup-video/SKILL.md) | Python，以及支持字幕和 H.264 的 FFmpeg。 |
 | [Benny 问题处理](../skills/setup-benny/SKILL.md) | Python，以及你选定的问题来源和问题跟踪系统的访问权限。定时运行需要客户端支持自动化。 |
 | [本地操作面板](../skills/make-bot-ui/SKILL.md) | Python 和本地浏览器。 |
 
 PR 监看仅使用 GitHub 的读取权限。更改外部服务的操作需要你授予相应权限。
+
+如需解释 Lean 证明，请向 Codex 提供文件路径和定理名。状态图技能会绘制引理依赖图。如果定理使用了 tactic，还会绘制证明步骤图。报告会列出 `sorry` 等证明缺口和自定义公理等依赖。请使用可信项目的临时副本，因为 Lake 可能写入构建文件。
 
 ## 如果找不到技能
 

@@ -26,11 +26,17 @@ For a Statechart change, set `TLA2TOOLS` to the local JAR file and run the next 
 TLA2TOOLS=/path/to/tla2tools.jar python3 tools/smoke_install.py --statechart
 ```
 
+To check Lean proofs through the installed skill, install Lean 4.34.1 with Lake. Set `LEAN_SYSROOT` to the toolchain directory.
+
+```sh
+LEAN_SYSROOT=/path/to/lean python3 tools/smoke_install.py --lean
+```
+
 For a change to how a skill starts, try a request that should use the skill. Then try a similar request that should use a different skill. Check which skill starts and inspect the result.
 
 ## Run the tests
 
-Use a temporary copy of the package. Use Python 3.11 or later. Use Bun for the pull request watcher tests. Use Node 22.18 or later in the 22 series, or Node 23.6 or later.
+Use a temporary copy of the package. Use Python 3.11 or later. Use Bun for the pull request watcher tests. Use Node 22.18 or later in the 22 series, or Node 23.6 or later. The TLC comparison tests need a Java Development Kit (JDK) to run Java source files.
 
 ```sh
 PSTACK_FFMPEG=/path/to/ffmpeg python3 tools/smoke_tools.py
@@ -38,6 +44,7 @@ bun test skills/poteto-mode/scripts/watch-pr
 npm ci --prefix tools/test-deps
 tools/test-deps/node_modules/.bin/tsc --project tools/test-deps/tsconfig.json
 PSTACK_TEST_DEPS="$PWD/tools/test-deps" TLA2TOOLS=/path/to/tla2tools.jar \
+  LEAN_SYSROOT=/path/to/lean \
   node --test skills/statechart/scripts/test/*.test.ts
 ```
 

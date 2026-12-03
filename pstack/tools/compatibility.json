@@ -129,6 +129,10 @@
       "skills/statechart/scripts/render.mjs",
       "skills/statechart/scripts/chart.css",
       "skills/statechart/scripts/vendor/pele/LICENSE",
+      "skills/statechart/scripts/lean/Extract.lean",
+      "skills/statechart/scripts/lean/run.ts",
+      "skills/statechart/scripts/lean/pipeline.ts",
+      "skills/statechart/scripts/test/lean-live.test.ts",
       "skills/statechart/scripts/test/corpus.test.ts",
       "skills/statechart/scripts/test/render.test.ts"
     ],
